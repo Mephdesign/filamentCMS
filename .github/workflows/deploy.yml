@@ -17,5 +17,7 @@ jobs:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./          # katalog źródłowy w repo
-          server-dir: ./filamentCMS/
+          local-dir: ./deploy-test/
+          server-dir: ./deploy-test-check/
+          dry-run: true
+          dangerous-clean-slate: false
