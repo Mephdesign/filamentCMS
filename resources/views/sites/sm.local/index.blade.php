@@ -116,6 +116,12 @@
             align-items: center;
             padding: 0 40px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Klasa chowająca menu poza górną krawędź ekranu */
+        header.header-hidden {
+            transform: translateY(-100%);
         }
 
         .header-container {
@@ -145,6 +151,12 @@
             height: 100px;
             width: auto;
             display: block;
+        }
+
+        .google-logo {
+            width: 200px;
+            height: auto;
+            margin-bottom: 20px;
         }
 
         .logo-area span {
@@ -375,6 +387,37 @@
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
+        }
+
+        /* ==========================================================================
+           DOPASOWANIE DLA LAPTOPÓW I EKRANÓW O NIŻSZEJ WYSOKOŚCI
+           ========================================================================== */
+        @media (max-width: 1440px), (max-height: 850px) {
+            .hero .swiper-slide {
+                padding-top: 110px; /* Uwzględnia wysokość przyklejonego menu */
+                box-sizing: border-box;
+            }
+
+            .hero-logo {
+                width: 210px; /* Zmniejsza baner z 320px na laptopach */
+                margin-bottom: 15px;
+            }
+
+            .hero h1 {
+                font-size: 38px; /* Zmniejsza nagłówek z 52px */
+                letter-spacing: 4px;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                font-size: 16px; /* Dopasowuje podtytuł */
+                margin-bottom: 25px;
+            }
+
+            .btn-main {
+                padding: 10px 28px;
+                font-size: 13px;
+            }
         }
 
         /* ==========================================================================
@@ -862,6 +905,7 @@
         .single-photo-close:hover {
             color: var(--accent-color);
         }
+
         /* Style dla strzałek nawigacji w pełnym ekranie zdjęcia */
         .photo-nav-btn {
             position: absolute;
@@ -903,9 +947,16 @@
                 font-size: 18px;
                 background: rgba(20, 20, 20, 0.8);
             }
-            .photo-prev-btn { left: 10px; }
-            .photo-next-btn { right: 10px; }
+
+            .photo-prev-btn {
+                left: 10px;
+            }
+
+            .photo-next-btn {
+                right: 10px;
+            }
         }
+
         /* ==========================================================================
            8. KONTAKT & STOPKA
            ========================================================================== */
@@ -1067,12 +1118,14 @@
             .timeline-item.active .timeline-content {
                 transform: translateY(0) !important;
             }
+
             .hero-logo {
                 width: 150px; /* Zmniejszenie z 320px */
                 margin-top: 40px; /* Większy margines od góry */
                 margin-bottom: 20px;
             }
         }
+
         /* ==========================================================================
            10. KOMUNIKAT COOKIES (POPRAWIONY DLA POZYCJI NA MOBILE)
            ========================================================================== */
@@ -1163,7 +1216,7 @@
         <div class="logo-area">
             <a href="#hero-target">
                 <img src="{{ asset('storage/logo-sm.png') }}" alt="Logo" class="logo-img">
-{{--                <span>MEBLE NA WYMIAR</span>--}}
+                {{--                <span>MEBLE NA WYMIAR</span>--}}
             </a>
         </div>
 
@@ -1309,7 +1362,8 @@
                 <div class="timeline-content">
                     <span class="step-number">Krok 2</span>
                     <h3>Projekt i doradztwo</h3>
-                    <p>Pomożemy dobrać materiały (fronty lakierowane, akrylowe, formirowane, lakierowane oraz różnego typu blaty) i stworzymy funkcjonalny projekt.</p>
+                    <p>Pomożemy dobrać materiały (fronty lakierowane, akrylowe, formirowane, lakierowane oraz różnego
+                        typu blaty) i stworzymy funkcjonalny projekt.</p>
                 </div>
             </div>
 
@@ -1386,7 +1440,13 @@
             <p><strong>Adres:</strong> {{ $settings['contact_address'] }}</p>
             <p><strong>Telefon:</strong> {{ $settings['contact_phone'] }}</p>
             <p><strong>Email:</strong> {{ $settings['contact_email'] }}</p>
+            <a href="https://www.google.com/search?sca_esv=91e1e81cc19f45f3&rlz=1C1GCEA_plPL1220PL1220&sxsrf=APpeQnvrCfUWUSkTfu9tDSTfQPHsggqaMg:1785323978417&q=sm+meble+sznajder&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_3DfzLBiiyduIRu9LskH45DpN_0zwrsYRTmbo3IBSAMr1b5Jb8uo4qoWFLGDdJxxXPyNG4w%3D&uds=AJ5uw1_rUfMqrtZe7QfpdFGwaPC3dO-lBrt9Z_BIRoKwD1oh-pMY_gOE7NbkCaM-ZNes1Bx4_0jyZ93sTEGfJJcWE5lSjKxkXbEyshrTJMV8mD2_EWY78Q4&sa=X&ved=2ahUKEwitkKuM4veVAxXpXvEDHbB4DmsQ3PALegQIKhAF&biw=1280&bih=551&dpr=1.5"
+               target="_blank" rel="noopener noreferrer">
+                <img src="{{ asset('storage/google.png') }}"
+                     class="google-logo" alt="Opinie Google">
+            </a>
         </div>
+
         <div class="contact-col contact-form">
             <form action="{{ route('contact.store') }}" method="POST">
                 @csrf
@@ -1652,7 +1712,7 @@
     }
 
     // BONUS: Obsługa strzałek na klawiaturze (lewo / prawo / esc) dla wygody
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
         if (!photoLightbox.classList.contains('active')) return;
 
         if (e.key === 'ArrowRight') {
@@ -1687,9 +1747,38 @@
         });
     });
 </script>
+<script>
+    /* ==========================================================================
+   JS MODULE: CHOWANIE / POKAZYWANIE MENU PRZY SKROLOWANIU (AUTOHIDE)
+   ========================================================================== */
+    document.addEventListener("DOMContentLoaded", function () {
+        let lastScrollY = window.scrollY;
+        const header = document.querySelector('header');
+        const headerHeight = header.offsetHeight; // pobiera wysokość nagłówka (110px)
+
+        window.addEventListener('scroll', function () {
+            const currentScrollY = window.scrollY;
+
+            // Zapobiega błędnemu zachowaniu przy "sprężynowaniu" strony (np. na iOS)
+            if (currentScrollY < 0) return;
+
+            // Jeśli skrolujemy w dół i minęliśmy wysokość menu -> schowaj menu
+            if (currentScrollY > lastScrollY && currentScrollY > headerHeight) {
+                header.classList.add('header-hidden');
+            }
+            // Jeśli skrolujemy w górę -> pokaż menu
+            else if (currentScrollY < lastScrollY) {
+                header.classList.remove('header-hidden');
+            }
+
+            lastScrollY = currentScrollY;
+        });
+    });
+</script>
 <div id="cookie-banner" class="cookie-banner">
     <div class="cookie-container">
-        <p>Ta strona korzysta z plików cookies, aby zapewnić Ci najlepsze doświadczenia. Korzystając ze strony, wyrażasz zgodę na ich używanie. Szczegóły znajdziesz w naszej <a href="#">Polityce Prywatności</a>.</p>
+        <p>Ta strona korzysta z plików cookies, aby zapewnić Ci najlepsze doświadczenia. Korzystając ze strony, wyrażasz
+            zgodę na ich używanie. Szczegóły znajdziesz w naszej <a href="#">Polityce Prywatności</a>.</p>
         <button id="accept-cookies" class="btn-main btn-cookie">Rozumiem</button>
     </div>
 </div>

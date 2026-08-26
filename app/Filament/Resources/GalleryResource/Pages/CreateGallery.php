@@ -14,7 +14,6 @@ class CreateGallery extends CreateRecord
     {
         // Przypisanie site_id zalogowanego użytkownika
         $data['site_id'] = SiteContext::getCurrentSiteId();
-        dd($data);
 
         return $data;
     }
