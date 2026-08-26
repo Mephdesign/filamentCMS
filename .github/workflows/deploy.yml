@@ -19,5 +19,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./deploy-test/
           server-dir: ./deploy-test-check/
-          dry-run: true
+          dry-run: false
           dangerous-clean-slate: false
