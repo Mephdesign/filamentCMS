@@ -6,6 +6,8 @@ use App\Filament\Resources\GalleryResource;
 use App\Services\SiteContext;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class EditGallery extends EditRecord
 {
@@ -33,5 +35,28 @@ class EditGallery extends EditRecord
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
+    }
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        Log::info('Gallery EDIT - before save', [
+            'record_id' => $this->record->id,
+            'user_id' => Auth::id(),
+            'site_id' => $this->record->site_id,
+            'base_path' => base_path(),
+            'storage_root' => config('filesystems.disks.public.root'),
+            'app_url' => config('app.url'),
+            'images_old' => $this->record->images,
+            'images_new' => $data['images'] ?? null,
+        ]);
+
+        return $data;
+    }
+
+    protected function afterSave(): void
+    {
+        Log::info('Gallery EDIT - after save', [
+            'record_id' => $this->record->id,
+            'images' => $this->record->fresh()->images,
+        ]);
     }
 }

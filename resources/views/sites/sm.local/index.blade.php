@@ -118,22 +118,16 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             transition: transform 0.3s ease-in-out;
         }
-
         /* Klasa chowająca menu poza górną krawędź ekranu */
         header.header-hidden {
             transform: translateY(-100%);
         }
 
         .header-container {
-            /* Usuwamy display: table-cell */
             width: 100%;
             display: flex;
-            justify-content: space-between; /* Rozsuwa logo i hamburger na brzegi */
-            align-items: center; /* Wyrównuje elementy w pionie */
-        }
-
-        .logo-area {
-            /*float: left;*/
+            justify-content: space-between;
+            align-items: center;
         }
 
         .logo-area a {
@@ -165,8 +159,6 @@
 
         .desktop-nav {
             margin-left: auto;
-            /*float: right;*/
-            /*margin-top: 5px;*/
         }
 
         .desktop-nav ul {
@@ -180,7 +172,7 @@
 
         .desktop-nav ul li a {
             text-decoration: none;
-            color: var(--white); /* Zmiana na biały, by tekst był widoczny na ciemnym nagłówku */
+            color: var(--white);
             font-size: 14px;
             font-weight: 500;
             text-transform: uppercase;
@@ -394,23 +386,23 @@
            ========================================================================== */
         @media (max-width: 1440px), (max-height: 850px) {
             .hero .swiper-slide {
-                padding-top: 110px; /* Uwzględnia wysokość przyklejonego menu */
+                padding-top: 110px;
                 box-sizing: border-box;
             }
 
             .hero-logo {
-                width: 210px; /* Zmniejsza baner z 320px na laptopach */
+                width: 210px;
                 margin-bottom: 15px;
             }
 
             .hero h1 {
-                font-size: 38px; /* Zmniejsza nagłówek z 52px */
+                font-size: 38px;
                 letter-spacing: 4px;
                 margin-bottom: 10px;
             }
 
             .hero p {
-                font-size: 16px; /* Dopasowuje podtytuł */
+                font-size: 16px;
                 margin-bottom: 25px;
             }
 
@@ -686,7 +678,7 @@
 
         .realizacja-card {
             float: left;
-            width: 33.333%;
+            width: 50%;
             padding: 15px;
             margin-bottom: 20px;
         }
@@ -712,14 +704,17 @@
             position: relative;
         }
 
-        .card-img-wrap img {
+        .card-img-wrap img,
+        .card-img-wrap video {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             transition: transform 0.5s;
         }
 
-        .realizacja-card-inner:hover .card-img-wrap img {
+        .realizacja-card-inner:hover .card-img-wrap img,
+        .realizacja-card-inner:hover .card-img-wrap video {
             transform: scale(1.05);
         }
 
@@ -821,10 +816,12 @@
             position: relative;
         }
 
-        .modal-gallery-item img {
+        .modal-gallery-item img,
+        .modal-gallery-item video {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             border-radius: 2px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
         }
@@ -847,13 +844,14 @@
             opacity: 0;
             transition: opacity 0.3s;
             border-radius: 2px;
+            pointer-events: none;
         }
 
         .modal-gallery-item:hover::after {
             opacity: 1;
         }
 
-        /* Pełny ekran pojedynczego zdjęcia (Poziom 2) */
+        /* Pełny ekran pojedynczego zdjęcia / wideo (Poziom 2) */
         .single-photo-lightbox {
             position: fixed;
             top: 0;
@@ -882,12 +880,17 @@
             max-height: 85vh;
         }
 
-        .single-photo-wrap img {
+        .single-photo-wrap img,
+        .single-photo-wrap video {
             max-width: 100%;
             max-height: 85vh;
             display: block;
             border-radius: 2px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .single-photo-wrap video {
+            background: #000;
         }
 
         .single-photo-close {
@@ -906,7 +909,7 @@
             color: var(--accent-color);
         }
 
-        /* Style dla strzałek nawigacji w pełnym ekranie zdjęcia */
+        /* Style dla strzałek nawigacji w pełnym ekranie zdjęcia / wideo */
         .photo-nav-btn {
             position: absolute;
             top: 50%;
@@ -1120,8 +1123,8 @@
             }
 
             .hero-logo {
-                width: 150px; /* Zmniejszenie z 320px */
-                margin-top: 40px; /* Większy margines od góry */
+                width: 150px;
+                margin-top: 40px;
                 margin-bottom: 20px;
             }
         }
@@ -1131,7 +1134,7 @@
            ========================================================================== */
         .cookie-banner {
             position: fixed;
-            bottom: -150px; /* Większy zapas na schowanie na starcie */
+            bottom: -150px;
             left: 0;
             width: 100%;
             background-color: var(--navy-dark);
@@ -1184,16 +1187,15 @@
             .cookie-banner {
                 left: 20px;
                 right: 20px;
-                width: calc(100% - 40px); /* Odliczamy marginesy boczne */
-                bottom: -250px; /* Głębokie schowanie na starcie */
-                border-radius: 8px; /* Zaokrąglone rogi dla wyglądu karty */
-                border: 1px solid var(--accent-color); /* Ramka dookoła zamiast tylko u góry */
+                width: calc(100% - 40px);
+                bottom: -250px;
+                border-radius: 8px;
+                border: 1px solid var(--accent-color);
                 padding: 20px;
             }
 
-            /* Pozycja po aktywacji - uniesiona o 30px nad dolną krawędź ekranu */
             .cookie-banner.active {
-                bottom: 30px; /* <--- To unosi komunikat nad systemowe paski nawigacji */
+                bottom: 30px;
             }
 
             .cookie-container {
@@ -1204,7 +1206,7 @@
 
             .btn-cookie {
                 width: 100%;
-                padding: 12px 25px; /* Nieco większy przycisk, łatwiejszy do kliknięcia palcem */
+                padding: 12px 25px;
             }
         }
     </style>
@@ -1216,7 +1218,6 @@
         <div class="logo-area">
             <a href="#hero-target">
                 <img src="{{ asset('storage/logo-sm.png') }}" alt="Logo" class="logo-img">
-                {{--                <span>MEBLE NA WYMIAR</span>--}}
             </a>
         </div>
 
@@ -1395,12 +1396,18 @@
 
     <div class="realizacje-grid clearfix">
         @foreach($gallery as $galleryItem)
+            @php
+                $firstMedia = $galleryItem['images'][0] ?? '';
+                $isFirstVideo = \Illuminate\Support\Str::endsWith(strtolower(parse_url($firstMedia, PHP_URL_PATH) ?? $firstMedia), '.mp4');
+            @endphp
             <div class="realizacja-card" onclick="openGallery('{{$galleryItem['slug']}}')">
                 <div class="realizacja-card-inner">
                     <div class="card-img-wrap">
-                        <img
-                            src="{{ $galleryItem['images'][0] }}"
-                            alt="Warszawa">
+                        @if($isFirstVideo)
+                            <video src="{{ $firstMedia }}" muted playsinline preload="metadata"></video>
+                        @else
+                            <img src="{{ $firstMedia }}" alt="{{ $galleryItem['title'] }}">
+                        @endif
                     </div>
                     <div class="card-info">
                         <h3>{{ $galleryItem['title'] }}</h3>
@@ -1410,6 +1417,7 @@
             </div>
         @endforeach
     </div>
+
     <div class="lightbox-modal" id="gallery-lightbox">
         <button class="modal-close" onclick="closeGallery()">&times;</button>
         <div class="modal-content-wrap">
@@ -1428,7 +1436,8 @@
             <button class="photo-nav-btn photo-prev-btn" onclick="navigatePhoto(-1)">&lsaquo;</button>
             <button class="photo-nav-btn photo-next-btn" onclick="navigatePhoto(1)">&rsaquo;</button>
 
-            <img src="" id="target-lightbox-img" alt="Powiększone zdjęcie">
+            <img src="" id="target-lightbox-img" alt="Powiększone zdjęcie" style="display: none;">
+            <video id="target-lightbox-video" controls playsinline preload="metadata" style="display: none;"></video>
         </div>
     </div>
 </section>
@@ -1446,7 +1455,6 @@
                      class="google-logo" alt="Opinie Google">
             </a>
         </div>
-
         <div class="contact-col contact-form">
             <form action="{{ route('contact.store') }}" method="POST">
                 @csrf
@@ -1485,28 +1493,6 @@
 <footer>
     <p>&copy; 2026 SM Meble na wymiar | Wszystkie prawa zastrzeżone.</p>
 </footer>
-<div id="gallery-lightbox" class="lightbox-modal">
-    <button class="modal-close" id="close-lightbox-btn">&times;</button>
-    <div class="modal-content-wrap">
-        <div class="modal-title-area">
-            <h2 id="lightbox-title">Tytuł projektu</h2>
-            <p id="lightbox-subtitle">Podtytuł projektu</p>
-        </div>
-        <div id="lightbox-images-container" class="modal-gallery-grid clearfix">
-        </div>
-    </div>
-</div>
-
-{{--<div id="photo-lightbox" class="single-photo-lightbox">--}}
-{{--    <div class="single-photo-wrap">--}}
-{{--        <button class="single-photo-close" onclick="closePhotoView()">&times;</button>--}}
-
-{{--        <button class="photo-nav-btn photo-prev-btn" onclick="navigatePhoto(-1)">&lsaquo;</button>--}}
-{{--        <button class="photo-nav-btn photo-next-btn" onclick="navigatePhoto(1)">&rsaquo;</button>--}}
-
-{{--        <img src="" id="target-lightbox-img" alt="Powiększone zdjęcie">--}}
-{{--    </div>--}}
-{{--</div>--}}
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
@@ -1576,26 +1562,23 @@
     });
 
     /* ==========================================================================
-       JS MODULE 4: REPOZYTORIUM ZDJĘĆ I OBSŁUGA DYNAMICZNEJ GALERII (MODAL)
+       JS MODULE 4: REPOZYTORIUM ZDJĘĆ / WIDEO I OBSŁUGA DYNAMICZNEJ GALERII (MODAL)
        ========================================================================== */
     const scrollTopBtn = document.getElementById('scrollTopBtn');
 
-    // Funkcja Quintic Ease-Out: daje ekstremalnie płynne i widoczne wyhamowanie na końcu
     function easeOutQuint(t) {
         return 1 + (--t) * t * t * t * t;
     }
 
-    // Wymuszona i precyzyjna kontrola przewijania
-    function forceSmoothScroll(targetY, duration = 1400) { // Wydłużyliśmy czas do 1400ms, aby efekt hamowania był bardzo zauważalny
+    function forceSmoothScroll(targetY, duration = 1400) {
         const startY = window.pageYOffset || document.documentElement.scrollTop;
         const difference = targetY - startY;
         const startTime = performance.now();
 
         function step(currentTime) {
             const elapsedTime = currentTime - startTime;
-            const progress = Math.min(elapsedTime / duration, 1); // Maksymalnie 1 (100%)
+            const progress = Math.min(elapsedTime / duration, 1);
 
-            // Obliczamy pozycję z użyciem zaawansowanego hamowania
             const easeProgress = easeOutQuint(progress);
             window.scrollTo(0, startY + (difference * easeProgress));
 
@@ -1607,10 +1590,8 @@
         window.requestAnimationFrame(step);
     }
 
-    // Przechwycenie kliknięć w menu z całkowitym zablokowaniem domyślnego skoku
     document.querySelectorAll('.scroll-link').forEach(link => {
         link.addEventListener('click', function (e) {
-            // To kluczowe – mówimy przeglądarce: "Nie dotykaj tego, my przewijamy ręcznie"
             e.preventDefault();
             e.stopPropagation();
 
@@ -1620,7 +1601,6 @@
 
             const targetId = this.getAttribute('href');
 
-            // Obsługa powrotu do góry przez link z loga (#hero-target)
             if (targetId === '#hero-target') {
                 forceSmoothScroll(0, 1400);
                 return;
@@ -1628,7 +1608,7 @@
 
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                const offset = 80; // wysokość menu
+                const offset = 80;
                 const elementPosition = targetElement.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop);
                 const offsetPosition = elementPosition - offset;
 
@@ -1636,7 +1616,11 @@
             }
         });
     });
+
     const galleryData = @json($gallery);
+
+    let currentProjectImages = [];
+    let currentImageIndex = 0;
 
     const lightbox = document.getElementById('gallery-lightbox');
     const lbTitle = document.getElementById('lightbox-title');
@@ -1644,6 +1628,13 @@
     const lbContainer = document.getElementById('lightbox-images-container');
     const photoLightbox = document.getElementById('photo-lightbox');
     const targetLightboxImg = document.getElementById('target-lightbox-img');
+    const targetLightboxVideo = document.getElementById('target-lightbox-video');
+
+    function isMp4Url(url) {
+        if (!url || typeof url !== 'string') return false;
+        const cleanUrl = url.split('?')[0].split('#')[0].toLowerCase();
+        return cleanUrl.endsWith('.mp4');
+    }
 
     function openGallery(key) {
         const project = galleryData[key];
@@ -1652,17 +1643,23 @@
         lbTitle.innerText = project.title;
         lbSubtitle.innerText = project.subtitle;
 
-        // Tworzymy odwróconą kopię tablicy zdjęć dla bieżącego projektu
         currentProjectImages = [...project.images].reverse();
 
         let htmlContent = '';
         currentProjectImages.forEach((url, index) => {
-            // Indeks odnosi się teraz do odwróconej tablicy w currentProjectImages
-            htmlContent += `
-            <div class="modal-gallery-item" onclick="openPhotoView(${index})">
-                <img src="${url}" alt="${project.title}">
-            </div>
-        `;
+            if (isMp4Url(url)) {
+                htmlContent += `
+                <div class="modal-gallery-item" onclick="openPhotoView(${index})">
+                    <video src="${url}" muted playsinline preload="metadata"></video>
+                </div>
+            `;
+            } else {
+                htmlContent += `
+                <div class="modal-gallery-item" onclick="openPhotoView(${index})">
+                    <img src="${url}" alt="${project.title}">
+                </div>
+            `;
+            }
         });
         lbContainer.innerHTML = htmlContent;
 
@@ -1671,47 +1668,61 @@
     }
 
     function closeGallery() {
+        closePhotoView();
         lightbox.classList.remove('active');
         if (!mobileMenu.classList.contains('active')) {
             document.body.style.overflow = 'auto';
         }
     }
 
-    // ZMIENIONA FUNKCJA: Teraz przyjmuje index zamiast czystego URLa
     function openPhotoView(index) {
         currentImageIndex = index;
         updateLightboxImage();
         photoLightbox.classList.add('active');
     }
 
-    // NOWA FUNKCJA: Aktualizuje źródło obrazka na podstawie aktualnego indexu
     function updateLightboxImage() {
-        if (currentProjectImages.length > 0) {
-            targetLightboxImg.src = currentProjectImages[currentImageIndex];
+        if (currentProjectImages.length === 0) return;
+
+        const currentUrl = currentProjectImages[currentImageIndex];
+
+        if (isMp4Url(currentUrl)) {
+            targetLightboxImg.style.display = 'none';
+            targetLightboxImg.removeAttribute('src');
+
+            targetLightboxVideo.style.display = 'block';
+            targetLightboxVideo.src = currentUrl;
+            targetLightboxVideo.load();
+            targetLightboxVideo.play().catch(() => {});
+        } else {
+            targetLightboxVideo.pause();
+            targetLightboxVideo.style.display = 'none';
+            targetLightboxVideo.removeAttribute('src');
+
+            targetLightboxImg.style.display = 'block';
+            targetLightboxImg.src = currentUrl;
         }
     }
 
-    // NOWA FUNKCJA: Przewijanie w lewo (-1) lub w prawo (1) w pętli
     function navigatePhoto(direction) {
         if (currentProjectImages.length === 0) return;
 
         currentImageIndex += direction;
 
-        // Zapętlenie galerii (jeśli wyjdziemy poza zakres)
         if (currentImageIndex >= currentProjectImages.length) {
-            currentImageIndex = 0; // Wróć do pierwszego
+            currentImageIndex = 0;
         } else if (currentImageIndex < 0) {
-            currentImageIndex = currentProjectImages.length - 1; // Przejdź do ostatniego
+            currentImageIndex = currentProjectImages.length - 1;
         }
 
         updateLightboxImage();
     }
 
     function closePhotoView() {
+        targetLightboxVideo.pause();
         photoLightbox.classList.remove('active');
     }
 
-    // BONUS: Obsługa strzałek na klawiaturze (lewo / prawo / esc) dla wygody
     document.addEventListener('keydown', function (e) {
         if (!photoLightbox.classList.contains('active')) return;
 
@@ -1732,18 +1743,15 @@
         const cookieBanner = document.getElementById('cookie-banner');
         const acceptBtn = document.getElementById('accept-cookies');
 
-        // Sprawdź, czy użytkownik już zaakceptował cookies
         if (!localStorage.getItem('cookiesAccepted')) {
-            // Jeśli nie, pokaż baner z lekkim opóźnieniem dla lepszego efektu wizualnego
             setTimeout(() => {
                 cookieBanner.classList.add('active');
             }, 1000);
         }
 
-        // Obsługa kliknięcia przycisku akceptacji
         acceptBtn.addEventListener('click', function () {
-            localStorage.setItem('cookiesAccepted', 'true'); // Zapisz w pamięci przeglądarki
-            cookieBanner.classList.remove('active'); // Schowaj baner
+            localStorage.setItem('cookiesAccepted', 'true');
+            cookieBanner.classList.remove('active');
         });
     });
 </script>
@@ -1754,19 +1762,16 @@
     document.addEventListener("DOMContentLoaded", function () {
         let lastScrollY = window.scrollY;
         const header = document.querySelector('header');
-        const headerHeight = header.offsetHeight; // pobiera wysokość nagłówka (110px)
+        const headerHeight = header.offsetHeight;
 
         window.addEventListener('scroll', function () {
             const currentScrollY = window.scrollY;
 
-            // Zapobiega błędnemu zachowaniu przy "sprężynowaniu" strony (np. na iOS)
             if (currentScrollY < 0) return;
 
-            // Jeśli skrolujemy w dół i minęliśmy wysokość menu -> schowaj menu
             if (currentScrollY > lastScrollY && currentScrollY > headerHeight) {
                 header.classList.add('header-hidden');
             }
-            // Jeśli skrolujemy w górę -> pokaż menu
             else if (currentScrollY < lastScrollY) {
                 header.classList.remove('header-hidden');
             }

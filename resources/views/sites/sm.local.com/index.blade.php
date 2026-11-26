@@ -669,14 +669,16 @@
             position: relative;
         }
 
-        .card-img-wrap img {
+        .card-img-wrap img,
+        .card-img-wrap video {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.5s;
         }
 
-        .realizacja-card-inner:hover .card-img-wrap img {
+        .realizacja-card-inner:hover .card-img-wrap img,
+        .realizacja-card-inner:hover .card-img-wrap video {
             transform: scale(1.05);
         }
 
@@ -778,10 +780,12 @@
             position: relative;
         }
 
-        .modal-gallery-item img {
+        .modal-gallery-item img,
+        .modal-gallery-item video {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             border-radius: 2px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
         }
@@ -804,6 +808,7 @@
             opacity: 0;
             transition: opacity 0.3s;
             border-radius: 2px;
+            pointer-events: none;
         }
 
         .modal-gallery-item:hover::after {
@@ -839,12 +844,17 @@
             max-height: 85vh;
         }
 
-        .single-photo-wrap img {
+        .single-photo-wrap img,
+        .single-photo-wrap video {
             max-width: 100%;
             max-height: 85vh;
             display: block;
             border-radius: 2px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .single-photo-wrap video {
+            background: #000;
         }
 
         .single-photo-close {
@@ -1344,9 +1354,17 @@
             <div class="realizacja-card" onclick="openGallery('{{$galleryItem['slug']}}')">
                 <div class="realizacja-card-inner">
                     <div class="card-img-wrap">
-                        <img
-                            src="{{ $galleryItem['images'][0] }}"
-                            alt="Warszawa">
+                        @php
+                            $firstMedia = $galleryItem['images'][0] ?? '';
+                            $isFirstVideo = \Illuminate\Support\Str::endsWith(strtolower(parse_url($firstMedia, PHP_URL_PATH) ?? $firstMedia), '.mp4');
+                        @endphp
+                        @if($isFirstVideo)
+                            <video src="{{ $firstMedia }}" muted playsinline preload="metadata"></video>
+                        @else
+                            <img
+                                src="{{ $firstMedia }}"
+                                alt="{{ $galleryItem['title'] }}">
+                        @endif
                     </div>
                     <div class="card-info">
                         <h3>{{ $galleryItem['title'] }}</h3>
@@ -1374,7 +1392,8 @@
             <button class="photo-nav-btn photo-prev-btn" onclick="navigatePhoto(-1)">&lsaquo;</button>
             <button class="photo-nav-btn photo-next-btn" onclick="navigatePhoto(1)">&rsaquo;</button>
 
-            <img src="" id="target-lightbox-img" alt="Powiększone zdjęcie">
+            <img src="" id="target-lightbox-img" alt="Powiększone zdjęcie" style="display: none;">
+            <video id="target-lightbox-video" controls playsinline preload="metadata" style="display: none;"></video>
         </div>
     </div>
 </section>
@@ -1578,12 +1597,22 @@
     });
     const galleryData = @json($gallery);
 
+    let currentProjectImages = [];
+    let currentImageIndex = 0;
+
     const lightbox = document.getElementById('gallery-lightbox');
     const lbTitle = document.getElementById('lightbox-title');
     const lbSubtitle = document.getElementById('lightbox-subtitle');
     const lbContainer = document.getElementById('lightbox-images-container');
     const photoLightbox = document.getElementById('photo-lightbox');
     const targetLightboxImg = document.getElementById('target-lightbox-img');
+    const targetLightboxVideo = document.getElementById('target-lightbox-video');
+
+    function isMp4Url(url) {
+        if (!url || typeof url !== 'string') return false;
+        const cleanUrl = url.split('?')[0].split('#')[0].toLowerCase();
+        return cleanUrl.endsWith('.mp4');
+    }
 
     function openGallery(key) {
         const project = galleryData[key];
@@ -1592,17 +1621,23 @@
         lbTitle.innerText = project.title;
         lbSubtitle.innerText = project.subtitle;
 
-        // Zapisujemy tablicę zdjęć bieżącego projektu do zmiennej globalnej
         currentProjectImages = project.images;
 
         let htmlContent = '';
-        project.images.forEach((url, index) => {
-            // Przekazujemy index zdjęcia do funkcji otwierającej
-            htmlContent += `
+        currentProjectImages.forEach((url, index) => {
+            if (isMp4Url(url)) {
+                htmlContent += `
+                <div class="modal-gallery-item" onclick="openPhotoView(${index})">
+                    <video src="${url}" muted playsinline preload="metadata"></video>
+                </div>
+            `;
+            } else {
+                htmlContent += `
                 <div class="modal-gallery-item" onclick="openPhotoView(${index})">
                     <img src="${url}" alt="${project.title}">
                 </div>
             `;
+            }
         });
         lbContainer.innerHTML = htmlContent;
 
@@ -1611,23 +1646,39 @@
     }
 
     function closeGallery() {
+        closePhotoView();
         lightbox.classList.remove('active');
         if (!mobileMenu.classList.contains('active')) {
             document.body.style.overflow = 'auto';
         }
     }
 
-    // ZMIENIONA FUNKCJA: Teraz przyjmuje index zamiast czystego URLa
     function openPhotoView(index) {
         currentImageIndex = index;
         updateLightboxImage();
         photoLightbox.classList.add('active');
     }
 
-    // NOWA FUNKCJA: Aktualizuje źródło obrazka na podstawie aktualnego indexu
     function updateLightboxImage() {
-        if (currentProjectImages.length > 0) {
-            targetLightboxImg.src = currentProjectImages[currentImageIndex];
+        if (currentProjectImages.length === 0) return;
+
+        const currentUrl = currentProjectImages[currentImageIndex];
+
+        if (isMp4Url(currentUrl)) {
+            targetLightboxImg.style.display = 'none';
+            targetLightboxImg.removeAttribute('src');
+
+            targetLightboxVideo.style.display = 'block';
+            targetLightboxVideo.src = currentUrl;
+            targetLightboxVideo.load();
+            targetLightboxVideo.play().catch(() => {});
+        } else {
+            targetLightboxVideo.pause();
+            targetLightboxVideo.style.display = 'none';
+            targetLightboxVideo.removeAttribute('src');
+
+            targetLightboxImg.style.display = 'block';
+            targetLightboxImg.src = currentUrl;
         }
     }
 
@@ -1648,6 +1699,7 @@
     }
 
     function closePhotoView() {
+        targetLightboxVideo.pause();
         photoLightbox.classList.remove('active');
     }
 

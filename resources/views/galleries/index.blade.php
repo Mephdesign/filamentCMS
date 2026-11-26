@@ -13,8 +13,15 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                 @if(is_array($gallery->images))
                     @foreach($gallery->images as $image)
+                        @php
+                            $isVideo = \Illuminate\Support\Str::endsWith(strtolower(parse_url($image, PHP_URL_PATH) ?? $image), '.mp4');
+                        @endphp
                         <div class="aspect-square rounded-lg overflow-hidden bg-gray-100 shadow-inner group">
-                            <img src="{{ asset('storage/' . $image) }}" alt="Zdjęcie z galerii" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            @if($isVideo)
+                                <video src="{{ asset('storage/' . $image) }}" muted playsinline preload="metadata" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"></video>
+                            @else
+                                <img src="{{ asset('storage/' . $image) }}" alt="Zdjęcie z galerii" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            @endif
                         </div>
                     @endforeach
                 @endif
